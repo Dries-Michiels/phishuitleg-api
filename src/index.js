@@ -46,7 +46,7 @@ async function vraagAI(env, invoer, signalen) {
       { role: "user", content: JSON.stringify({ ...invoer, gevonden_signalen: signalen.map((s) => s.naam) }) },
     ],
     response_format: { type: "json_object" },
-    max_tokens: 300,
+    max_tokens: 1000, // een redenerend model gebruikt hiervan een deel om na te denken
     temperature: 0.2,
   });
   let data;

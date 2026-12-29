@@ -19,18 +19,19 @@ export function maakLimiet(max = 10, venster = 60000, nu = Date.now) {
   };
 }
 
-// Roept het taalmodel aan. Standaard is dat Mistral (Frans bedrijf), maar elke
+// Roept het taalmodel aan. Standaard is dat gpt-oss-120b via Groq, maar elke
 // dienst met een OpenAI-compatibele API werkt, ook Ollama op je eigen server.
 export function maakAI({ AI_KEY, AI_URL, AI_MODEL }) {
-  const url = AI_URL || "https://api.mistral.ai/v1/chat/completions";
-  const model = AI_MODEL || "mistral-small-latest";
+  const url = AI_URL || "https://api.groq.com/openai/v1/chat/completions";
+  const model = AI_MODEL || "openai/gpt-oss-120b";
+  const extra = model.includes("gpt-oss") ? { reasoning_effort: "low" } : {};
   return {
     async run(invoer) {
       if (!AI_KEY && !AI_URL) throw new Error("AI_KEY ontbreekt");
       const r = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json", ...(AI_KEY && { Authorization: `Bearer ${AI_KEY}` }) },
-        body: JSON.stringify({ model, ...invoer }),
+        body: JSON.stringify({ model, ...extra, ...invoer }),
         signal: AbortSignal.timeout(20000),
       });
       if (!r.ok) throw new Error(`de AI-dienst gaf status ${r.status}`);

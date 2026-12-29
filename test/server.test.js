@@ -20,7 +20,8 @@ test("server met AI, zonder AI en met limiet", async (t) => {
   assert.equal(d.bron, "ai+regels");
   assert.equal(d.uitleg, "Klik niet.");
   assert.equal(gevraagd.url, "/v1/chat/completions");
-  assert.equal(vraag.model, "mistral-small-latest");
+  assert.equal(vraag.model, "openai/gpt-oss-120b");
+  assert.equal(vraag.reasoning_effort, "low");
   assert.equal(vraag.response_format.type, "json_object");
   assert.equal(gevraagd.headers.authorization, "Bearer tok");
 

@@ -2,12 +2,12 @@
 
 Een publieke API die verdachte berichten uitlegt in eenvoudig Nederlands (A2). Gemaakt voor jongeren die nog Nederlands leren.
 
-**Live:** `https://JOUW-DOMEIN` (vervang na het online zetten)
+**Live:** https://phishuitleg.michiels.dev
 
 ## Hoe werkt het?
 
 1. Vaste regels zoeken signalen: haast, dreiging, geheime gegevens, een prijs of terugbetaling, een bedrag, een nieuw nummer, een vage aanspreking, en een vreemde link of afzender.
-2. Een taalmodel (standaard Mistral Small) schrijft een eenvoudige uitleg.
+2. Een taalmodel (standaard gpt-oss-120b via Groq) schrijft een eenvoudige uitleg.
 3. De AI mag het risico verhogen, maar nooit verlagen. Valt de AI uit, dan antwoordt de API met de vaste regels.
 
 ## Gebruik
@@ -20,7 +20,7 @@ Een publieke API die verdachte berichten uitlegt in eenvoudig Nederlands (A2). G
 | `afzender` | tekst | nee | maximaal 200 tekens |
 
 ```bash
-curl -X POST https://JOUW-DOMEIN/api/analyse \
+curl -X POST https://phishuitleg.michiels.dev/api/analyse \
   -H "Content-Type: application/json" \
   -d '{"bericht":"Beste klant, betaal binnen 24 uur € 1,99 via pakje-betaal-nu.xyz of je pakje gaat terug."}'
 ```
@@ -78,7 +78,7 @@ Voorbeeldantwoord (zonder AI, dus met `bron: "regels"`):
 - Limiet van 10 aanvragen per minuut per IP-adres.
 - Controle op type en lengte van alle invoer.
 - Het bericht gaat als data naar het model, met de opdracht om instructies erin te negeren.
-- De API bewaart of logt geen berichten. Het bericht gaat wel naar de AI-dienst (standaard Mistral).
+- De API bewaart of logt geen berichten. Het bericht gaat wel naar de AI-dienst (standaard Groq).
 
 ## Zelf draaien
 
@@ -93,7 +93,7 @@ npm run dev            # http://localhost:3000
 | Variabele | Verplicht | Uitleg |
 |---|---|---|
 | `AI_KEY` | voor de AI | API-sleutel van de AI-dienst |
-| `AI_MODEL` | nee | Standaard `mistral-small-latest` |
+| `AI_MODEL` | nee | Standaard `openai/gpt-oss-120b` |
 | `AI_URL` | nee | Andere dienst met een OpenAI-compatibele API |
 | `PORT` | nee | Standaard 3000 |
 | `ACHTER_CLOUDFLARE` | nee | `true` als de Cloudflare-proxy voor de server staat |
