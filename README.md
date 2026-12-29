@@ -2,7 +2,7 @@
 
 Een publieke API die verdachte berichten uitlegt in eenvoudig Nederlands (A2). Gemaakt voor jongeren die nog Nederlands leren.
 
-**Live:** https://phishuitleg.michiels.dev
+**Live:** `https://phishuitleg.michiels.dev/`
 
 ## Hoe werkt het?
 
